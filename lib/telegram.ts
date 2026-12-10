@@ -8,6 +8,7 @@ interface OrderItem {
     name: string;
     size?: string;
     color?: string;
+    category?: string;
     quantity: number;
     price: number;
 }
@@ -70,7 +71,7 @@ export async function notifyNewOrder(order: OrderDetails): Promise<boolean> {
     const itemLines = order.items
         .map(
             (item, i) =>
-                `  ${i + 1}. <b>${item.name}</b>${item.size ? ` | Size: ${item.size}` : ''}${item.color ? ` | Color: ${item.color}` : ''}\n     Qty: ${item.quantity} × Rs.${item.price.toFixed(2)}`
+                `  ${i + 1}. <b>${item.name}</b>${item.category ? ` | Category: ${item.category}` : ''}${item.size ? ` | Size: ${item.size}` : ''}${item.color ? ` | Color: ${item.color}` : ''}\n     Qty: ${item.quantity} × Rs.${item.price.toFixed(2)}`
         )
         .join('\n');
 

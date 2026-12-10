@@ -26,7 +26,7 @@ export default function CartPage() {
             {/* Items List */}
             <div className="lg:col-span-2 space-y-8">
               {items.map((item) => (
-                <div key={`${item._id}-${item.selectedSize}-${item.selectedColor}`} className="flex gap-6 pb-8 border-b border-border">
+                <div key={`${item._id}-${item.selectedSize}-${item.selectedColor}-${item.selectedCategory ?? ''}`} className="flex gap-6 pb-8 border-b border-border">
                   <div className="relative w-24 h-32 md:w-32 md:h-40 bg-background border border-border overflow-hidden">
                     <Image
                       src={optimizeCloudinaryUrl(item.images?.[0] || 'https://picsum.photos/seed/vibe-cart-fallback/200/250')}
@@ -45,6 +45,7 @@ export default function CartPage() {
                         <p className="font-bold">{item.price.toFixed(2)}</p>
                       </div>
                       <div className="text-[10px] uppercase tracking-widest text-muted-foreground space-y-1">
+                        {item.selectedCategory && <p>Category: {item.selectedCategory}</p>}
                         <p>Size: {item.selectedSize}</p>
                         <p>Color: {item.selectedColor}</p>
                       </div>
@@ -53,7 +54,7 @@ export default function CartPage() {
                     <div className="flex justify-between items-center">
                       <div className="flex items-center border border-border">
                         <button
-                          onClick={() => updateQuantity(item._id, item.selectedSize, item.selectedColor, item.quantity - 1)}
+                          onClick={() => updateQuantity(item._id, item.selectedSize, item.selectedColor, item.quantity - 1, item.selectedCategory)}
                           className="p-2 hover:bg-muted transition-colors"
                           aria-label={`Decrease quantity of ${item.name}`}
                         >
@@ -61,7 +62,7 @@ export default function CartPage() {
                         </button>
                         <span className="px-4 text-xs font-bold">{item.quantity}</span>
                         <button
-                          onClick={() => updateQuantity(item._id, item.selectedSize, item.selectedColor, item.quantity + 1)}
+                          onClick={() => updateQuantity(item._id, item.selectedSize, item.selectedColor, item.quantity + 1, item.selectedCategory)}
                           className="p-2 hover:bg-muted transition-colors disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-transparent"
                           aria-label={`Increase quantity of ${item.name}`}
                           disabled={item.quantity >= item.stock}
@@ -70,7 +71,7 @@ export default function CartPage() {
                         </button>
                       </div>
                       <button
-                        onClick={() => removeItem(item._id, item.selectedSize, item.selectedColor)}
+                        onClick={() => removeItem(item._id, item.selectedSize, item.selectedColor, item.selectedCategory)}
                         className="text-muted-foreground hover:text-red-500 transition-colors"
                         aria-label={`Remove ${item.name} from cart`}
                       >

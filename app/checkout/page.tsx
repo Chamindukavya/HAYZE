@@ -72,6 +72,7 @@ export default function CheckoutPage() {
           quantity: item.quantity,
           size: item.selectedSize,
           color: item.selectedColor,
+          category: item.selectedCategory || '',
           image: item.images?.[0] || '',
         })),
         subtotal,
@@ -269,11 +270,11 @@ export default function CheckoutPage() {
                 <h2 className="text-sm font-display font-bold uppercase tracking-[0.2em] mb-6">Order Items</h2>
                 <div className="space-y-4 mb-6 max-h-64 overflow-y-auto">
                   {items.map((item) => (
-                    <div key={`${item._id}-${item.selectedSize}-${item.selectedColor}`} className="flex justify-between text-sm">
+                    <div key={`${item._id}-${item.selectedSize}-${item.selectedColor}-${item.selectedCategory ?? ''}`} className="flex justify-between text-sm">
                       <div className="flex-1">
                         <p className="font-semibold text-xs">{item.name}</p>
                         <p className="text-[10px] text-muted-foreground">
-                          {item.selectedSize} / {item.selectedColor}
+                          {item.selectedCategory ? `${item.selectedCategory} / ` : ''}{item.selectedSize} / {item.selectedColor}
                         </p>
                         <p className="text-[10px] text-muted-foreground">Qty: {item.quantity}</p>
                       </div>

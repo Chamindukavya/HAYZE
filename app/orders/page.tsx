@@ -266,7 +266,7 @@ function OrdersContent() {
                           <div className="flex-1">
                             <p className="font-semibold">{item.name}</p>
                             <p className="text-[10px] text-muted-foreground uppercase tracking-[0.2em]">
-                              Size: {item.size} | Color: {item.color}
+                              {item.category ? `Category: ${item.category} | ` : ''}Size: {item.size} | Color: {item.color}
                             </p>
                           </div>
                           <div className="text-right">

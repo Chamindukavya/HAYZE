@@ -5,13 +5,21 @@ import { CartItem, Product } from '@/types';
 
 interface CartContextType {
   items: CartItem[];
-  addItem: (product: Product, size: string, color: string) => void;
-  removeItem: (id: string, size: string, color: string) => void;
-  updateQuantity: (id: string, size: string, color: string, quantity: number) => void;
+  addItem: (product: Product, size: string, color: string, category?: string) => void;
+  removeItem: (id: string, size: string, color: string, category?: string) => void;
+  updateQuantity: (id: string, size: string, color: string, quantity: number, category?: string) => void;
   clearCart: () => void;
   subtotal: number;
   itemCount: number;
 }
+
+// A cart line is identified by product + size + color + category.
+// Older saved carts have no selectedCategory, so treat missing as ''.
+const isSameLine = (item: CartItem, id: string, size: string, color: string, category?: string) =>
+  item._id === id &&
+  item.selectedSize === size &&
+  item.selectedColor === color &&
+  (item.selectedCategory ?? '') === (category ?? '');
 
 const CartContext = createContext<CartContextType | undefined>(undefined);
 
@@ -35,11 +43,9 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     }
   }, [items, isHydrated]);
 
-  const addItem = (product: Product, size: string, color: string) => {
+  const addItem = (product: Product, size: string, color: string, category?: string) => {
     setItems((prev) => {
-      const existingItem = prev.find(
-        (item) => item._id === product._id && item.selectedSize === size && item.selectedColor === color
-      );
+      const existingItem = prev.find((item) => isSameLine(item, product._id, size, color, category));
       if (existingItem) {
         return prev.map((item) =>
           item === existingItem
@@ -52,21 +58,19 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
         return prev;
       }
 
-      return [...prev, { ...product, quantity: 1, selectedSize: size, selectedColor: color }];
+      return [...prev, { ...product, quantity: 1, selectedSize: size, selectedColor: color, selectedCategory: category ?? '' }];
     });
   };
 
-  const removeItem = (id: string, size: string, color: string) => {
-    setItems((prev) => prev.filter(
-      (item) => !(item._id === id && item.selectedSize === size && item.selectedColor === color)
-    ));
+  const removeItem = (id: string, size: string, color: string, category?: string) => {
+    setItems((prev) => prev.filter((item) => !isSameLine(item, id, size, color, category)));
   };
 
-  const updateQuantity = (id: string, size: string, color: string, quantity: number) => {
+  const updateQuantity = (id: string, size: string, color: string, quantity: number, category?: string) => {
     if (quantity < 1) return;
     setItems((prev) =>
       prev.map((item) =>
-        item._id === id && item.selectedSize === size && item.selectedColor === color
+        isSameLine(item, id, size, color, category)
           ? { ...item, quantity: Math.min(quantity, Math.max(item.stock, 1)) }
           : item
       )

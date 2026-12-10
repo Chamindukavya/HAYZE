@@ -30,6 +30,7 @@ export interface CartItem extends Product {
   quantity: number;
   selectedSize: string;
   selectedColor: string;
+  selectedCategory?: string;
 }
 
 export interface Order {

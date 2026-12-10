@@ -9,7 +9,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import { ShoppingBag, ChevronRight, Check } from 'lucide-react';
-import { formatCategories, getPrimaryCategory, optimizeCloudinaryUrl } from '@/lib/utils';
+import { formatCategories, getPrimaryCategory, normalizeCategories, optimizeCloudinaryUrl } from '@/lib/utils';
 import type { Product } from '@/types';
 import { useCart } from '@/hooks/use-cart';
 import { motion, AnimatePresence } from 'motion/react';
@@ -23,6 +23,7 @@ export default function ProductPage() {
   const [relatedProducts, setRelatedProducts] = useState<Product[]>([]);
   const [selectedSize, setSelectedSize] = useState('');
   const [selectedColor, setSelectedColor] = useState('');
+  const [selectedCategory, setSelectedCategory] = useState('');
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState('');
   const [animations, setAnimations] = useState<{ id: number, startX: number, startY: number, targetX: number, targetY: number }[]>([]);
@@ -54,6 +55,7 @@ export default function ProductPage() {
         setProduct(data);
         setSelectedSize(data.sizes[0] || 'One Size');
         setSelectedColor(data.colors[0] || 'Default');
+        setSelectedCategory(normalizeCategories(data.category).filter((c) => c !== 'All')[0] || '');
 
         const primaryCategory = getPrimaryCategory(data.category);
         const relatedResponse = await fetch(
@@ -77,10 +79,11 @@ export default function ProductPage() {
 
   const sizeOptions = product?.sizes.length ? product.sizes : ['One Size'];
   const colorOptions = product?.colors.length ? product.colors : ['Default'];
+  const categoryOptions = normalizeCategories(product?.category).filter((c) => c !== 'All');
 
   const handleAddToBag = (e: React.MouseEvent<HTMLButtonElement>) => {
     if (!product) return;
-    addItem(product, selectedSize || 'One Size', selectedColor || 'Default');
+    addItem(product, selectedSize || 'One Size', selectedColor || 'Default', selectedCategory);
     
     setIsAdded(true);
     setTimeout(() => setIsAdded(false), 4000);
@@ -225,6 +228,29 @@ export default function ProductPage() {
                     ))}
                   </div>
                 </div>
+
+                {/* Category Selection */}
+                {categoryOptions.length > 0 && (
+                  <div>
+                    <h3 className="text-[10px] uppercase tracking-[0.3em] font-bold mb-6">Category: {selectedCategory}</h3>
+                    <div className="flex flex-wrap gap-2">
+                      {categoryOptions.map((category) => (
+                        <button
+                          key={category}
+                          type="button"
+                          onClick={() => setSelectedCategory(category)}
+                          className={`px-5 py-4 text-[10px] font-bold uppercase tracking-widest border transition-all ${
+                            selectedCategory === category
+                              ? 'bg-foreground text-background border-foreground'
+                              : 'border-border text-muted-foreground hover:border-foreground'
+                          }`}
+                        >
+                          {category}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
 
                 {/* Size Selection */}
                 <div>

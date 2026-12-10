@@ -312,7 +312,7 @@ export default function AdminOrdersPage() {
                             <div>
                               <p className="font-semibold">{item.name}</p>
                               <p className="text-[10px] text-muted-foreground">
-                                {item.size} / {item.color} x {item.quantity}
+                                {item.category ? `${item.category} / ` : ''}{item.size} / {item.color} x {item.quantity}
                               </p>
                             </div>
                             <p className="font-semibold">${(item.price * item.quantity).toFixed(2)}</p>

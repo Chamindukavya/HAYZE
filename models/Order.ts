@@ -10,6 +10,7 @@ export interface IOrder extends Document {
     quantity: number;
     color: string;
     size: string;
+    category?: string;
     image: string;
   }[];
   subtotal: number;
@@ -47,6 +48,7 @@ const OrderSchema: Schema = new Schema(
         quantity: { type: Number, required: true },
         color: { type: String, required: true },
         size: { type: String, required: true },
+        category: { type: String, default: '' },
         image: { type: String, required: true },
       },
     ],
