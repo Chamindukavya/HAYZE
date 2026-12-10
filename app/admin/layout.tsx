@@ -12,7 +12,8 @@ import {
   LogOut,
   Plus,
   Search,
-  Bell
+  Bell,
+  Ruler
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
@@ -22,6 +23,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   const menuItems = [
     { name: 'Dashboard', icon: LayoutDashboard, href: '/admin' },
     { name: 'Products', icon: Package, href: '/admin/products' },
+    { name: 'Size Charts', icon: Ruler, href: '/admin/size-charts' },
     { name: 'Orders', icon: ShoppingBag, href: '/admin/orders' },
     { name: 'Customers', icon: Users, href: '/admin/customers' },
     { name: 'Analytics', icon: BarChart3, href: '/admin/analytics' },

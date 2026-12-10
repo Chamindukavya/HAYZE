@@ -1,7 +1,8 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import Navbar from '@/components/navbar';
+import SizeGuideModal from '@/components/size-guide-modal';
 import Footer from '@/components/footer';
 import LoadingScreen from '@/components/loading-screen';
 import Image from 'next/image';
@@ -26,6 +27,8 @@ export default function ProductPage() {
   const [error, setError] = useState('');
   const [animations, setAnimations] = useState<{ id: number, startX: number, startY: number, targetX: number, targetY: number }[]>([]);
   const [isAdded, setIsAdded] = useState(false);
+  const [isSizeGuideOpen, setIsSizeGuideOpen] = useState(false);
+  const closeSizeGuide = useCallback(() => setIsSizeGuideOpen(false), []);
 
   const images = useMemo(() => {
     if (!product?.images?.length) {
@@ -227,7 +230,7 @@ export default function ProductPage() {
                 <div>
                   <div className="flex justify-between items-center mb-6">
                     <h3 className="text-[10px] uppercase tracking-[0.3em] font-bold">Size</h3>
-                    <button className="text-[10px] uppercase tracking-widest underline underline-offset-8 text-muted-foreground hover:text-foreground transition-colors">Size Guide</button>
+                    <button type="button" onClick={() => setIsSizeGuideOpen(true)} className="text-[10px] uppercase tracking-widest underline underline-offset-8 text-muted-foreground hover:text-foreground transition-colors">Size Guide</button>
                   </div>
                   <div className="grid grid-cols-5 gap-2">
                     {sizeOptions.map((size) => (
@@ -317,6 +320,8 @@ export default function ProductPage() {
         </div>
       </div>
       )}
+
+      <SizeGuideModal isOpen={isSizeGuideOpen} onClose={closeSizeGuide} />
 
       <Footer />
     </main>

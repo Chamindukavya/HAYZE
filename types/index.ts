@@ -17,6 +17,15 @@ export interface Product {
   updatedAt: string;
 }
 
+export interface SizeChart {
+  _id: string;
+  title: string;
+  imageUrl: string;
+  order: number;
+  createdAt: string;
+  updatedAt: string;
+}
+
 export interface CartItem extends Product {
   quantity: number;
   selectedSize: string;
